@@ -1,0 +1,13 @@
+Title: Bias Audit of COMPAS Recidivism Dataset Using AIF360
+
+This audit evaluates racial bias in the COMPAS recidivism prediction dataset using the AI Fairness 360 (AIF360) toolkit. The dataset includes demographic attributes, criminal history, and COMPAS scores, which have been widely criticized for systematically assigning higher risk scores to African-American defendants.
+
+The analysis began by defining the protected attribute race, with the privileged group as Caucasian defendants and the unprivileged group as African-American defendants. Using the BinaryLabelDatasetMetric, we computed the Disparate Impact (DI) ratio, which compares the rate of favorable outcomes between groups. A DI value significantly below the standard threshold of 0.80 indicates potential discrimination. The COMPAS dataset produced a DI well below this mark, confirming unequal outcomes before modeling.
+
+Next, a logistic regression model was trained to simulate prediction behavior. Using AIF360’s ClassificationMetric, we calculated False Positive Rate (FPR) Difference and Equal Opportunity Difference. African-American defendants showed higher false positive rates, meaning they were more likely to be incorrectly predicted as high-risk. This pattern aligns with ProPublica’s earlier investigative findings.
+
+A visualization of FPR by race further highlighted these disparities. Because false positives in criminal justice contexts can lead to unjust detainment and harsher sentencing, these findings reveal significant ethical concerns.
+
+To explore mitigation, we applied AIF360’s Reweighing algorithm. This preprocessing technique adjusts instance weights to promote fairness without altering features or model structure. After reweighing, disparate impact moved closer to parity, showing measurable improvement.
+
+In conclusion, the COMPAS dataset exhibits clear racial bias. Mitigation requires both technical fixes—such as reweighing, fairness constraints, and calibrated models—and policy safeguards, including transparency, external audits, and continuous monitoring.

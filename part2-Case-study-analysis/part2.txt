@@ -1,0 +1,127 @@
+# Part 2 — Case Study Analysis (40%)
+# Case 1 — Biased Hiring Tool (Amazon-style recruiting model)
+
+**Scenario recap:** An automated recruiting tool penalizes female candidates (learned bias from historical hiring data).
+
+## 1) Where the bias likely comes from
+
+* **Training data bias:** Historical hiring data reflects past human bias (e.g., fewer women hired into technical roles), so the model learns to equate features correlated with male applicants to “hire.”
+* **Label bias:** If the ground-truth labels use past hiring outcomes as a proxy for “quality,” they encode previous discrimination.
+* **Feature choice/proxy variables:** Some features (e.g., certain extracurriculars, schools, or wording in resumes) correlate with gender and act as proxies.
+* **Sampling bias:** Training set under-represents female applicants or over-represents certain roles/demographics.
+* **Objective / loss function design:** Optimization for overall accuracy or yield—without fairness constraints—rewards performance on majority groups.
+* **Human-in-the-loop reinforcement:** Recruiters’ feedback loop (accept/reject) reproduces bias if uncorrected.
+
+## 2) Three concrete fixes (with practical steps)
+
+### Fix A — Data-level: de-bias / re-sample + replace biased labels
+
+1. **Audit & document** the dataset: quantify representation by gender across roles and stages (applied, interviewed, offered).
+2. **Re-sample or re-weight** the training set to increase representation of under-represented groups (e.g., oversample female applicants or use inverse-propensity weighting).
+3. **Relabel where possible**: replace “hired” as a proxy for merit with outcomes less impacted by bias (e.g., job performance scores, manager ratings) if available.
+4. **Remove explicit sensitive attributes** (gender) and minimize proxy features; then check for residual proxy importance.
+
+*Pros:* Directly addresses training distribution.
+*Caveats:* Oversampling can overfit; relabeling requires reliable outcome data.
+
+### Fix B — Model-level: fairness-aware learning & constraints
+
+1. **Train models with fairness constraints** (e.g., demographic parity, equalized odds, or equal opportunity)—use constrained optimization or in-processing algorithms (e.g., adversarial debiasing, reduction approach).
+2. **Use interpretable models or post-hoc explainers** to inspect which features drive decisions; remove or regularize proxy features if they drive disparate outcomes.
+3. **Calibrate thresholds per group** (if using risk scores) so decision thresholds produce comparable outcomes across genders (while considering legal/regulatory constraints).
+
+*Pros:* Balances predictive performance and fairness by design.
+*Caveats:* Trade-offs between fairness metrics and accuracy must be transparently discussed.
+
+### Fix C — Process-level: human + governance safeguards
+
+1. **Human-in-the-loop review:** Use the model as *assistive* (shortlisting) rather than final decision-maker; require human review of shortlisted candidates.
+2. **Bias review board & documentation:** Maintain model cards, datasheets, and a governance process that includes stakeholders (HR, legal, DEI).
+3. **A/B testing with fairness monitoring:** Deploy gradually with live monitoring of fairness metrics and remove/rollback if disparate impact appears.
+4. **Transparent candidate feedback & appeal mechanism** so rejected candidates can request explanation / human review.
+
+*Pros:* Reduces automation harm and increases accountability.
+*Caveats:* Humans can reintroduce bias unless trained and constrained to fairness guidelines.
+
+## 3) Metrics to evaluate fairness after fixes
+
+* **Demographic (statistical) parity / selection rate ratio** (aka disparate impact ratio): selection_rate(female) / selection_rate(male). (Target often ≥ 0.8 as a rule-of-thumb.)
+* **Equal opportunity difference:** difference in true positive rates between groups (important if hiring success = eventual job performance).
+* **False positive / false negative rate parity:** check whether the model incorrectly screens out qualified candidates at different rates across genders.
+* **Calibration within groups:** ensure predicted scores map to actual outcomes similarly across genders.
+* **Metrics on downstream real-world outcomes:** e.g., performance ratings, retention rates, promotion rates by gender for hires suggested by the model.
+* **Feature importance parity / proxy exposure:** compare the extent to which proxy features influence decisions for each group.
+* **Audit log metrics:** percent of model decisions overruled by humans, reasons for overrule, and demographic distribution of those overruled.
+
+**How to use metrics:** Pick 2–3 primary metrics (e.g., selection rate ratio, equal opportunity difference, and calibration) and track them in pre-deployment tests, A/B experiments, and continuous monitoring post-deployment.
+
+---
+
+# Case 2 — Facial Recognition in Policing
+
+**Scenario recap:** Facial recognition misidentifies minorities at higher rates (higher false positives for certain racial groups).
+
+## 1) Ethical risks & harms
+
+* **Wrongful arrests and criminalization:** Misidentification can lead directly to wrongful stops, arrests, or charges—severe harm to life, liberty, and reputation.
+* **Disproportionate policing & discrimination:** Higher error rates for minorities amplify systemic bias in law enforcement, deepening social injustice.
+* **Privacy invasion & chilling effects:** Ubiquitous face surveillance harms privacy and may chill lawful activities (protests, gatherings).
+* **Due process and evidentiary reliability:** Automated matches may be presented as authoritative, undermining procedural fairness if not properly qualified.
+* **Lack of transparency & consent:** Subjects typically don’t consent to being surveilled; lack of public notice undermines democratic oversight.
+* **Data governance risks:** Poorly sourced facial datasets can include non-consensual images and violate data protection laws (GDPR, etc.).
+* **Mission creep & function creep:** Systems deployed for narrow purposes often expand (e.g., from arrest-warrants to public surveillance).
+
+## 2) Recommended policies for responsible deployment
+
+Below are layered technical, legal, and governance policies — short, actionable, and suitable for inclusion in your assignment submission.
+
+### Policy A — Ban or strict limitation for high-risk uses
+
+* **Prohibit** use of facial recognition for real-time public surveillance and mass identification without judicial oversight.
+* Allow **narrow, auditable uses** only (e.g., verifying identity in custody with consent or narrowly scoped investigations with warrants).
+
+### Policy B — Legal & procedural safeguards
+
+* **Warrants & judicial approval** required for use in investigations that identify individuals from public footage.
+* **Chain-of-evidence rules:** Any match must be corroborated by independent human-led investigative steps; algorithmic match is investigative lead, not sole evidence.
+
+### Policy C — Technical requirements & pre-deployment testing
+
+* **Independent accuracy audits** on representative datasets (including local demographics) before deployment. Publish audit results.
+* **Minimum performance thresholds:** e.g., require parity in false positive rates across demographic groups, or fail-safe thresholds where human review is mandatory.
+* **Explainability & uncertainty reporting:** Systems must output confidence scores and explainability artifacts; low-confidence matches trigger additional checks.
+
+### Policy D — Human oversight & training
+
+* **Human-in-the-loop with documented workflows:** humans must review matches and be trained to treat algorithmic outputs as probabilistic leads.
+* **Decision accountability:** each use/action must be logged, including operator identity, reasons for acting on a match, and supporting evidence.
+
+### Policy E — Data governance & transparency
+
+* **Data minimization & consent where possible:** collect only necessary images and follow retention limits; delete data per schedule.
+* **Dataset provenance & consent audit:** verify that training images were collected lawfully/with consent where required.
+* **Public reporting & transparency portal:** publish use cases, accuracy metrics, and annual transparency reports.
+
+### Policy F — Rights & remedies for the public
+
+* **Notice & opt-out where feasible**, especially in non-law-enforcement contexts.
+* **Redress channels:** clear procedures for individuals to contest matches, request audits, and seek remedy for harm.
+
+## 3) Deployment checklist (short, practical)
+
+1. Complete a **Data Protection Impact Assessment (DPIA)** and public summary.
+2. Run **bias/accuracy audits** with datasets that reflect the population to be policed.
+3. Publish **model card** + independent third-party audit.
+4. Set **legal guardrails**: warrants, oversight committees, public reporting.
+5. Implement **human-review workflows** and strong operator training.
+6. Establish **retention policies, logging, and redress mechanisms.**
+
+---
+
+# Short concluding recommendation (for both cases)
+
+* Always treat high-stakes systems as socio-technical: fixes must combine **technical mitigation** (data/model), **process changes** (human workflows, governance), and **legal/policy** protections.
+* Use a small set of **well-justified fairness metrics**, document trade-offs, and include stakeholders (affected communities, ethicists, legal) in design and audit.
+
+---
+

@@ -1,0 +1,47 @@
+# Part 1 — Theoretical Understanding (30%)
+
+**Q1: Define algorithmic bias and provide two examples of how it manifests in AI systems.**
+**Answer:** Algorithmic bias is a systematic and repeatable error in an AI system that produces unfair outcomes for certain individuals or groups, usually as a result of biased data, model assumptions, or deployment context. Two examples:
+
+1. **Hiring systems** — a recruiting model trained on historical hiring data that under-represents women for technical roles can learn to prefer male candidates, reproducing past discrimination.
+2. **Facial recognition** — models trained on datasets with mostly lighter-skinned subjects often have higher error rates for darker-skinned individuals, creating disparate misidentification and downstream harms (e.g., wrongful stops/arrests).
+
+---
+
+**Q2: Explain the difference between transparency and explainability in AI. Why are both important?**
+**Answer:**
+
+* **Transparency** means openness about the system: clear information on data sources, model architecture, training process, performance metrics, and deployment context. It’s about what the system is and how it was built.
+* **Explainability** refers to the ability to provide understandable reasons for a model’s specific outputs or decisions (e.g., which features influenced the prediction and how). It’s about making individual decisions interpretable.
+  **Why both matter:** Transparency enables external audit, accountability, and informed consent; explainability allows affected individuals and operators to contest, understand, and trust decisions. Together they reduce black-box risks, enable debugging of biases, and support regulatory and ethical compliance.
+
+---
+
+**Q3: How does GDPR (General Data Protection Regulation) impact AI development in the EU?**
+**Answer:** GDPR imposes several constraints and obligations that directly affect AI development:
+
+* **Lawful basis & purpose limitation:** Personal data must be processed lawfully and only for specified purposes. AI projects must justify data use.
+* **Data minimization & storage limitation:** Collect only what’s necessary and retain it for limited time, encouraging leaner datasets.
+* **Data subject rights:** Individuals can request access, correction, deletion, and portability of their data; they may object to certain automated processing.
+* **Automated decision-making:** For significant automated decisions, GDPR requires meaningful information about logic and safeguards; while the “right to explanation” is debated, organizations must provide meaningful information and human review where necessary.
+* **Data Protection Impact Assessments (DPIAs):** Required for high-risk processing (risk to rights/freedoms), often triggered by large-scale profiling or sensitive data used in AI.
+* **Security & accountability:** Obligations to implement appropriate technical and organizational measures and document compliance.
+  Overall, GDPR forces AI teams to embed privacy, fairness checks, and documentation early in the development lifecycle.
+
+---
+
+## Ethical Principles Matching (answers)
+
+A) Justice → **Fair distribution of AI benefits and risks.**
+B) Non-maleficence → **Ensuring AI does not harm individuals or society.**
+C) Autonomy → **Respecting users’ right to control their data and decisions.**
+D) Sustainability → **Designing AI to be environmentally friendly.**
+
+---
+
+If this looks good, I’ll move on to **Part 2 — Case Study Analysis** next and produce:
+
+* Identification of bias sources, three fixes, and fairness metrics for the hiring tool; and
+* Ethical risks and responsible-deployment policies for facial recognition.
+
+

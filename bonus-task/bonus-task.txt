@@ -1,0 +1,72 @@
+# **Bonus Task — Ethical AI Use in Healthcare: Policy Guidelines (1 Page)**
+
+*Ensuring Safe, Fair, and Transparent AI for Patients*
+
+## **1. Introduction**
+
+AI systems in healthcare carry significant potential to improve diagnosis, treatment, and operational efficiency. However, because decisions directly affect patient health and safety, strict ethical standards are essential. These guidelines provide actionable policies to ensure AI is used responsibly, transparently, and with minimal risk to patients.
+
+---
+
+## **2. Patient Consent Protocols**
+
+**2.1 Informed Consent:**
+AI-assisted decisions must be disclosed to patients. Clinicians must explain what the AI system does, how it influences diagnosis or treatment, and any associated risks or uncertainties.
+
+**2.2 Opt-Out Rights:**
+Patients should have the right to refuse AI-driven recommendations without being denied care. Manual alternatives must always remain available.
+
+**2.3 Data Use Consent:**
+Patients must consent to how their health data is collected, stored, and used for model training. Anonymous or pseudonymized data should be used where possible.
+
+---
+
+## **3. Bias Mitigation Strategies**
+
+**3.1 Diverse & Representative Data:**
+Training datasets must represent different ages, genders, ethnicities, and clinical conditions to avoid discriminatory outcomes.
+
+**3.2 Fairness Audits:**
+Conduct regular audits using tools like AIF360 to measure disparities in model outcomes (e.g., false negatives for certain demographic groups).
+
+**3.3 Human Review for High-Risk Cases:**
+AI predictions that involve life-critical decisions (surgery, cancer diagnosis, medication dosing) must always be validated by qualified clinicians.
+
+**3.4 Documentation of Data Gaps:**
+When the dataset is incomplete or unbalanced, limitations must be clearly documented and communicated to healthcare staff.
+
+---
+
+## **4. Transparency Requirements**
+
+**4.1 Explainability for Clinicians:**
+All AI systems must provide interpretable outputs—such as feature importance, confidence scores, or heatmaps—to help clinicians understand why a prediction was made.
+
+**4.2 Model Cards & Audit Trails:**
+Every AI system must include a model card documenting intended use, performance metrics, limitations, and known risks.
+Audit logs must track who used the system, what decisions were made, and what data was accessed.
+
+**4.3 Public Reporting:**
+Healthcare institutions should publish an annual report summarizing AI performance, fairness metrics, incidents, and improvements.
+
+---
+
+## **5. Accountability & Governance**
+
+**5.1 Human-in-the-Loop:**
+AI must support—never replace—clinician judgment. Ultimate responsibility for decisions remains with healthcare professionals.
+
+**5.2 Regulatory Compliance:**
+All AI systems must adhere to national health data laws, GDPR (where applicable), and medical device regulations.
+
+**5.3 Continuous Monitoring:**
+Real-world model performance must be reviewed regularly. Systems that show harmful bias or declining accuracy must be paused or retrained.
+
+---
+
+## **6. Conclusion**
+
+Following these guidelines ensures that AI strengthens healthcare delivery while safeguarding patient rights, promoting fairness, and maintaining trust. Ethical AI is not only a technical requirement but a commitment to patient dignity and well-being.
+
+---
+
